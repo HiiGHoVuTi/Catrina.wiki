@@ -128,7 +128,9 @@ Let's consider this code:
 ar Base nats : Int -> list<Int> =
   -- we need to know if the input is 0, and remember it as "n"
   { n = , is_zero = 0 == }
-  -- case analysis, now we have { is_zero : [ true : {}, false : {} ] } -> [ true = { is_zero : {}, n : Int }, false = { is_zero : {}, n : Int } ]
+  -- case analysis
+  -- before: { is_zero : [ true : {}, false : {} ], n : Int } 
+  -- after : [ true = { is_zero : {}, n : Int }, false = { is_zero : {}, n : Int } ]
   @is_zero
     [ true  = empty.
     , false = .n :, (.n - 1) nats

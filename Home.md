@@ -2,9 +2,9 @@
 
 This wiki is split into a few parts:
 
-## Getting Started
+# Getting Started
 
-### Tooling
+## Tooling
 
 You can build the `rina` executable on any system supporting either `cabal` or `nix`.
 First, clone the project from [the home repo](https://github.com/HiiGHoVuTi/Catrina)
@@ -13,7 +13,7 @@ git clone https://github.com/HiiGHoVuTi/Catrina
 cd Catrina
 ```
 
-#### Nix
+### Nix
 
 Nix will take care of any requirement you might need !
 
@@ -27,29 +27,55 @@ You will find the executable in `./result/bin/rina/`, you can now add it whereve
 nix-build -i
 ```
 
-#### Cabal
+### Cabal
 
 Cabal can install the executable for you, and will most likely work too.
 ```
 cabal install
 ```
 
-#### Editor support
+### Editor support
 
 For now, editor support is very limited, but we will work on a language server at some point. 
 
-##### Vim
+#### Vim
 In `./tools/vim` there is a syntax file you can add to your `~/.vim/syntax` / `~/.config/nvim/syntax` that gives you syntax highlighting with `set syntax=rina`.
 
-## Cheatsheet
+## Using the REPL
+
+with the `rina` executable in path, you can use the REPL (comes with prettier colours):
+```hs
+$ rina repl
+Rina> "hello world !"
+"hello world !"
+Rina> 1 + 1
+2
+Rina> { name = "Catrina", last_name = unknown. }
+{ last_name = unknown., name = "Catrina" }
+Rina> { name = "Catrina", feeling = "love" } .feeling
+"love"
+Rina> :q
+Thanks for using Rina ❤️
+```
+
+## Interpreting files
+
+`rina` can interpret (and soon compile) files ending in `.rina`.
+```
+$ echo "ar Base main : {} -> String = "Hello from rina !" > main.rina
+$ rina interpret main.rina
+"Hello from rina !"
+```
+
+# Cheatsheet
 
 In case you forget some elements of the syntax of language patterns, we made you a [cheatsheet](https://github.com/HiiGHoVuTi/Catrina/wiki/Cheatsheet)
 
-## Tour
+# Tour
 
 [Here's a small language tour](https://github.com/HiiGHoVuTi/Catrina/wiki/Tour) if you want to catch up to speed.
 
-## Documentation
+# Documentation
 
 The documentation for the catrina standard library will appear as it is made !
 

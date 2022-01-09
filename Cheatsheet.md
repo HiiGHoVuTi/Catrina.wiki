@@ -100,13 +100,55 @@ ob MaybeInt =
 ```
 
 ## Product Objects / Cones
-soon
+
+The syntax for products (storing multiple values, like records or tuples) is `{}`. This goes for types and values.
+Like binary espressions, the composition is distributive.
+You can access a property with the accessor `.label`.
+```hs
+{ name = "Catrina", paradigm = "functional" }
+{ name = "Catrina" } .name == "Catrina"
+12 { doubled = * 2, tripled = * 3 } .tripled == 36
+```
 
 ## Sum Objects / Cocones
-soon
+The syntax for coproducts/sums (storing a value *or* another) is `[]`. This goes for types and values.
+Like binary expressions, the composition is distributive.
+You can elevate a value to a sum with the constructor `label.`
+```hs
+true. [ true = 12, false = 89 ]
+```
+
+## `@` Operator
+
+`@` is an operator to deal with sums inside of products. 
+You can consider it turns a product of sums to a sum of products.
+Let's consider this code:
+```hs
+-- we want a list of natural numbers
+ar Base nats : Int -> list<Int> =
+  -- we need to know if the input is 0, and remember it as "n"
+  { n = , is_zero = 0 == }
+  -- case analysis, now we have { is_zero : [ true : {}, false : {} ] } -> [ true = { is_zero : {}, n : Int }, false = { is_zero : {}, n : Int } ]
+  @is_zero
+    [ true  = empty.
+    , false = .n :, (.n - 1) nats
+    ]
+```
 
 ## Functors
-soon
+
+A functor is an arrow between categories. You can call them on types and values.
+
+```hs
+-- declare maybe to be an endofunctor in base
+ar Cat maybe : Base -> Base =
+  [ nothing : {} -- nothing is of the unit type
+  , just    : id -- just takes any type you feed into maybe
+  ]
+
+3 just. + 3 -- fails !
+3 just. maybe<+3> == 6 just.
+```
 
 # Semantics
 soon

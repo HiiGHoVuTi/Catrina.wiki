@@ -2,10 +2,64 @@
 
 This wiki is split into a few parts:
 
+## Getting Started
+
+### Tooling
+
+You can build the `rina` executable on any system supporting either `cabal` or `nix`.
+First, clone the project from [the home repo](https://github.com/HiiGHoVuTi/Catrina)
+```
+git clone https://github.com/HiiGHoVuTi/Catrina
+cd Catrina
+```
+
+#### Nix
+
+Nix will take care of any requirement you might need !
+
+```
+nix-build
+```
+
+You will find the executable in `./result/bin/rina/`, you can now add it wherever you want. You can also install it on the system:
+
+```
+nix-build -i
+```
+
+#### Cabal
+
+Cabal can install the executable for you, and will most likely work too.
+```
+cabal install
+```
+
+#### Editor support
+
+For now, editor support is very limited, but we will work on a language server at some point. 
+
+##### Vim
+In `./tools/vim` there is a syntax file you can add to your `~/.vim/syntax` / `~/.config/nvim/syntax` that gives you syntax highlighting with `set syntax=rina`.
+
 ## Cheatsheet
 
+In case you forget some elements of the syntax of language patterns, we made you a [cheatsheet](https://github.com/HiiGHoVuTi/Catrina/wiki/Cheatsheet)
+
 ## Tour
+
+[Here's a small language tour](https://github.com/HiiGHoVuTi/Catrina/wiki/Tour) if you want to catch up to speed.
 
 ## Documentation
 
 The documentation for the catrina standard library will appear as it is made !
+
+# News
+
+## January 2022
+
+This is a new start for Catrina ! The language is born recently and basic features are being added.
+- Primitives
+- Sum and Products
+- a REPL and interpreter
+
+learn more about the basics on [the tour](https://github.com/HiiGHoVuTi/Catrina/wiki/Tour)

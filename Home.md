@@ -62,7 +62,7 @@ Thanks for using Rina ❤️
 
 `rina` can interpret (and soon compile) files ending in `.rina`.
 ```
-$ echo "ar Base main : {} -> String = "Hello from rina !" > main.rina
+$ echo "ar Shell main : {} -> shell<{}> = "Hello from rina ! stdout" > main.rina
 $ rina interpret main.rina
 "Hello from rina !"
 ```

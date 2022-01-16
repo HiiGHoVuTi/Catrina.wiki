@@ -13,6 +13,7 @@ You can grab the executable in the [releases section of this repo](https://githu
 gh release download --repo HiiGHoVuTi/Catrina --pattern "*linux*"
 ```
 > replace linux with windows or macos if needed
+
 > you might need to `chmod +x` the file
 
 ### Manual Building

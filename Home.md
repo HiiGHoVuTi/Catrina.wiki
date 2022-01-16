@@ -6,6 +6,17 @@ This wiki is split into a few parts:
 
 ## Tooling
 
+### Releases
+
+You can grab the executable in the [releases section of this repo](https://github.com/HiiGHoVuTi/Catrina/releases/tag/main), or use the `gh` cli tool to download it.
+```hs
+gh release download --repo HiiGHoVuTi/Catrina --pattern "*linux*"
+```
+> replace linux with windows or macos if needed
+> you might need to `chmod +x` the file
+
+### Manual Building
+
 You can build the `rina` executable on any system supporting either `cabal` or `nix`.
 First, clone the project from [the home repo](https://github.com/HiiGHoVuTi/Catrina)
 ```

@@ -57,7 +57,7 @@ A whitespace between two arrows is considered to compose them.
 A whitespace where an expression is expected is considered to be the identity mosphism.
 ```hs
 (+ 3) == (id + 3)
-3 { x = } == 3 { x = id } == { x = 3 }
+3 { x : } == 3 { x : id } == { x : 3 }
 ```
 
 ## Expression Freezing && Function Calling
@@ -67,14 +67,14 @@ The `$` operator can help you actually *call* a function instead of simply compo
 
 ```hs
 '(+ 3) $ 2 == 5
-my_nums { xs = , acc = 0, f = '(.acc + .new) } fold == sum $ my_nums
+my_nums { xs : , acc : 0, f : '(.acc + .new) } fold == sum $ my_nums
 
 ar Base map_maybe : { x : maybe<a>, f : a -> b } -> maybe<b> =
   @x
-    [ nothing = {=} nothing.
+    [ nothing = {:} nothing.
     , just    = f $ .x
     ]
-nothing. { x = , f = '(* 3) } == nothing.
+nothing. { x : , f : '(* 3) } == nothing.
 ```
 > Note: map\_maybe is auto-implemented by the functor definition
 
@@ -83,7 +83,7 @@ nothing. { x = , f = '(* 3) } == nothing.
 Binary expressions work in a distributive manner:
 ```hs
 3 (double * + 4) == ((3 double) * 3 + (3 4)) == (6 * 3 + 4) == 22
-3 { a = + 2, b = - 2 } == { a = 5, b = 1 }
+3 { a : + 2, b : - 2 } == { a = 5, b = 1 }
 ```
 
 ## Objects
@@ -130,10 +130,10 @@ ar Base nats : Int -> list<Int> =
   { n = , is_zero = 0 == }
   -- case analysis
   -- before: { is_zero : [ true : {}, false : {} ], n : Int } 
-  -- after : [ true = { is_zero : {}, n : Int }, false = { is_zero : {}, n : Int } ]
+  -- after : [ true : { is_zero : {}, n : Int }, false : { is_zero : {}, n : Int } ]
   @is_zero
-    [ true  = empty.
-    , false = .n :, (.n - 1) nats
+    [ true  : empty.
+    , false : .n :, (.n - 1) nats
     ]
 ```
 

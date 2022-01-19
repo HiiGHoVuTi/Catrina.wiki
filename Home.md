@@ -74,7 +74,7 @@ Thanks for using Rina ❤️
 
 `rina` can interpret (and soon compile) files ending in `.rina`.
 ```
-$ echo "ar Shell main : {} -> shell<{}> = "Hello from rina ! stdout" > main.rina
+$ echo "ar Base main : {} -> shell<{}> = \"Hello from rina !\" stdout" > main.rina
 $ rina interpret main.rina
 "Hello from rina !"
 ```

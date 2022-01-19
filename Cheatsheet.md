@@ -71,8 +71,8 @@ my_nums { xs : , acc : 0, f : '(.acc + .new) } fold == sum $ my_nums
 
 ar Base map_maybe : { x : maybe<a>, f : a -> b } -> maybe<b> =
   @x
-    [ nothing = {:} nothing.
-    , just    = f $ .x
+    [ nothing : {:} nothing.
+    , just    : f $ .x
     ]
 nothing. { x : , f : '(* 3) } == nothing.
 ```
@@ -83,7 +83,7 @@ nothing. { x : , f : '(* 3) } == nothing.
 Binary expressions work in a distributive manner:
 ```hs
 3 (double * + 4) == ((3 double) * 3 + (3 4)) == (6 * 3 + 4) == 22
-3 { a : + 2, b : - 2 } == { a = 5, b = 1 }
+3 { a : + 2, b : - 2 } == { a : 5, b : 1 }
 ```
 
 ## Objects
@@ -105,9 +105,9 @@ The syntax for products (storing multiple values, like records or tuples) is `{}
 Like binary espressions, the composition is distributive.
 You can access a property with the accessor `.label`.
 ```hs
-{ name = "Catrina", paradigm = "functional" }
-{ name = "Catrina" } .name == "Catrina"
-12 { doubled = * 2, tripled = * 3 } .tripled == 36
+{ name : "Catrina", paradigm : "functional" }
+{ name : "Catrina" } .name == "Catrina"
+12 { doubled : * 2, tripled : * 3 } .tripled == 36
 ```
 
 ## Sum Objects / Cocones
@@ -115,7 +115,7 @@ The syntax for coproducts/sums (storing a value *or* another) is `[]`. This goes
 Like binary expressions, the composition is distributive.
 You can elevate a value to a sum with the constructor `label.`
 ```hs
-true. [ true = 12, false = 89 ]
+true. [ true : 12, false : 89 ]
 ```
 
 ## `@` Operator
@@ -127,7 +127,7 @@ Let's consider this code:
 -- we want a list of natural numbers
 ar Base nats : Int -> list<Int> =
   -- we need to know if the input is 0, and remember it as "n"
-  { n = , is_zero = 0 == }
+  { n : , is_zero : 0 == }
   -- case analysis
   -- before: { is_zero : [ true : {}, false : {} ], n : Int } 
   -- after : [ true : { is_zero : {}, n : Int }, false : { is_zero : {}, n : Int } ]

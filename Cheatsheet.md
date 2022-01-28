@@ -159,6 +159,8 @@ soon
 soon
 
 # Examples
+## Fizzbuzz
+
 ```hs
 ob Base Fizz = [ fizzbuzz: {}, fizz: {}, buzz: {}, none: Int ]
 

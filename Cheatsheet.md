@@ -165,7 +165,7 @@ soon
 ob Base Fizz = [ fizzbuzz: {}, fizz: {}, buzz: {}, none: Int ]
 
 ar Base zero_mod : { n: Int, mod: Int } =
-  (.mod / .mod * .mod == .n)
+  (.n / .mod * .mod == .n)
 
 ar Base fizzbuzz : Int -> Fizz =
   { n: 

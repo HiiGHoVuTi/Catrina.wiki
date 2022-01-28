@@ -158,3 +158,23 @@ soon
 # Patterns
 soon
 
+# Examples
+```hs
+ob Base Fizz = [ fizzbuzz: {}, fizz: {}, buzz: {}, none: Int ]
+
+ar Base zero_mod : { a: Int, b: Int } =
+  (.a / .b * .b == .a)
+
+ar Base fizzbuzz : Int -> Fizz =
+  { n: id
+  ; fizz: { a: .n, b: 3 } zero_mod
+  , buzz: { a: .n, b: 5 } zero_mod
+  }
+  @fizz;buzz
+  [ true;true: {} fizzbuzz.
+  , true;    : {} fizz.
+  ,     ;true: {} buzz.
+  ,     ;    : .n none.
+  ]
+```
+

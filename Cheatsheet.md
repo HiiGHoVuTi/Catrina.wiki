@@ -164,13 +164,13 @@ soon
 ```hs
 ob Base Fizz = [ fizzbuzz: {}, fizz: {}, buzz: {}, none: Int ]
 
-ar Base zero_mod : { a: Int, b: Int } =
-  (.a / .b * .b == .a)
+ar Base zero_mod : { n: Int, mod: Int } =
+  (.mod / .mod * .mod == .n)
 
 ar Base fizzbuzz : Int -> Fizz =
-  { n: id
-  ; fizz: { a: .n, b: 3 } zero_mod
-  , buzz: { a: .n, b: 5 } zero_mod
+  { n: 
+  ; fizz: {; mod: 3 } zero_mod
+  , buzz: {; mod: 5 } zero_mod
   }
   @fizz;buzz
   [ true;true: {} fizzbuzz.

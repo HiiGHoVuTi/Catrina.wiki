@@ -159,6 +159,32 @@ soon
 soon
 
 # Examples
+
+## Game Score
+```hs
+
+ob Base Player = { name: String, score: Int }
+
+ar Base get_message : { player_a : Player, player_b : Player } =
+  {
+  ; a_won: .player_a .score >= .player_b .score
+  ; winner: @a_won
+    [ true : .player_a
+    , false: .player_b
+    ]
+  }
+  "$(.winner .name) won the game with $(.winner .score) points !"
+
+
+ar Base main : idc =
+  { player_a: { name: "Maxime", score: 10 }
+  , player_b: { name: "gltile", score:  0 }
+  }
+  get_message
+  stdout
+```
+
+
 ## Fizzbuzz
 
 ```hs

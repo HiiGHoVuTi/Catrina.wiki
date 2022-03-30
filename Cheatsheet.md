@@ -22,7 +22,7 @@ A number literal is an arrow of type `8 : a -> Int` for all a.
 ```
 
 ### Strings
-A string literal is an arrow of type `a -> list<Char>` for all a.
+A string literal is an arrow of type `a -> Char List` for all a.
 ```hs
 12 "hello world" == "hello world"
 "hello world" .head == 'h'
@@ -32,10 +32,9 @@ A string literal is an arrow of type `a -> list<Char>` for all a.
 ## Program
 
 In a `.rina` file, you need a function named `main` with type `{} -> any`, where `any` is anything you want to show to the screen.
-> Note: this will be changed soon to `{} -> shell<>`.
 
 ```hs
-ar Base main : {} -> String = "Hello, World !"
+ar main : {} -> String = "Hello, World !"
 ```
 
 ## Arrows
@@ -69,7 +68,7 @@ The `$` operator can help you actually *call* a function instead of simply compo
 '(+ 3) $ 2 == 5
 my_nums { xs : , acc : 0, f : '(.acc + .new) } fold == sum $ my_nums
 
-ar Base map_maybe : { x : maybe<a>, f : a -> b } -> maybe<b> =
+ar Base map_maybe : { x : a Maybe, f : a -> b } -> b Maybe =
   @x
     [ nothing : {:} nothing.
     , just    : f $ .x
@@ -143,13 +142,13 @@ A functor is an arrow between categories. You can call them on types and values.
 
 ```hs
 -- declare maybe to be an endofunctor in base
-ar Cat maybe : Base -> Base =
+ar Cat Maybe : Base -> Base =
   [ nothing : {} -- nothing is of the unit type
   , just    : id -- just takes any type you feed into maybe
   ]
 
 3 just. + 3 -- fails !
-3 just. maybe<+3> == 6 just.
+3 just. Maybe<'(+3)> == 6 just.
 ```
 
 # Semantics
